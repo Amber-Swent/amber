@@ -5,6 +5,7 @@
     <string name="navigationTabUpload">Ajouter</string>
     <string name="navigationTabSetting">Paramètres</string>
     <string name="navigationTabMedias">Médias</string>
+    <string name="navigationTabMap">Carte</string>
     <string name="navigationCancel">Annuler</string>
     <string name="navigationSignOut">Déconnexion</string>
     <string name="navigationBack">Retour</string>
@@ -30,7 +31,10 @@
     <string name="screenTitlePatientSeeMedias">Voir les médias</string>
     <string name="screenTitlePatientSeePictures">Voir les photos</string>
     <string name="screenTitlePatientSeeAudios">Voir les audios</string>
+    <string name="screenTitlePatientSeeMediasSpecificPerson">Voir les médias avec une personne</string>
+    <string name="screenTitlePatientMap">Carte</string>
     <string name="screenTitlePatientParameters">Paramètres</string>
+
 
     <!-- EmailSignIn -->
     <string name="signInWelcome">Bienvenue sur Amber</string>
@@ -162,6 +166,7 @@
     <string name="changeCareCircleCurrent">Cercle de soins actuel&#160;:</string>
     <string name="changeCareCircleAll">Tous les cercles de soins&#160;:</string>
     <string name="changeCareCircleNone">Aucun cercle de soins actif</string>
+    <string name="changeCareCircleInfo">Appuyez sur un cercle de la liste pour accéder à ce cercle de soins.</string>
     <string name="changeCareCircleEmpty">Vous n\'êtes lié à aucun cercle de soins.\nVous pouvez en créer un depuis %1$s &gt; %2$s, ou en rejoindre un depuis %1$s &gt; %3$s.</string>
     <string name="changeCareCircleErrorLoadProfile">Impossible de charger votre profil.</string>
     <string name="changeCareCircleErrorLoadCircle">Impossible de charger vos cercles de soins.</string>
@@ -406,6 +411,17 @@
     <string name="seeAudiosErrorLoadCircle">Impossible de charger le cercle de soins.</string>
     <string name="seeAudiosErrorLoadMedia">Impossible de charger les médias.</string>
 
+    <!-- SeeMediasSpecificPerson -->
+    <string name="seeMediasSpecificPersonTitle">Voir les médias avec cette personne </string>
+    <string name="seeMediasSpecificPersonEmpty">Il n\'y a pas encore de médias avec cette personne.</string>
+    <string name="seeMediasSpecificPersonUnknownName">cette personne</string>
+    <string name="seeMediasSpecificPersonRetry">Réessayer</string>
+    <string name="seeMediasSpecificPersonErrorNoProfile">Aucun profil trouvé.</string>
+    <string name="seeMediasSpecificPersonErrorLoadProfile">Échec du chargement du profil.</string>
+    <string name="seeMediasSpecificPersonErrorNoCircle">Vous ne faites pas encore partie d\'un cercle de soins.</string>
+    <string name="seeMediasSpecificPersonErrorLoadCircle">Échec du chargement du cercle de soins.</string>
+    <string name="seeMediasSpecificPersonErrorLoadMedia">Échec du chargement des médias.</string>
+
     <!-- MediaCard: the details under a picture or an audio (ui/media/MediaCard.kt) -->
     <string name="mediaCardShowInfos">voir les infos</string>
     <string name="mediaCardHideInfos">masquer les infos</string>
@@ -427,8 +443,27 @@
     <string name="audioPlaybackRetry">Réessayer</string>
     <string name="audioPlaybackError">Cet audio n\'a pas pu être lu.</string>
     <!-- MediaMap -->
+    <string name="patientMapSearchHint">Rechercher un lieu</string>
+    <string name="patientMapOverview">VUE D\'ENSEMBLE</string>
+    <string name="patientMapYourPosition">Votre position</string>
+    <string name="patientMapPermissionNeeded">Autorisez la localisation pour voir votre position</string>
+    <string name="patientMapLocationOff">Activez la localisation pour voir votre position</string>
+    <string name="patientMapSearching">Recherche de votre position…</string>
+    <string name="patientMapLocationUnavailable">Votre position est indisponible</string>
+    <string name="patientMapLastKnown">Dernière position connue</string>
+    <string name="patientMapLocationFound">Position actuelle</string>
+    <string name="patientMapRecenter">Recentrer</string>
     <string name="mediaMapErrorNoProfile">Aucun profil trouvé.</string>
     <string name="mediaMapErrorLoadProfile">Impossible de charger le profil.</string>
     <string name="mediaMapErrorNoCircle">Aucun cercle de soins trouvé.</string>
     <string name="mediaMapErrorLoadMedia">Impossible de charger les souvenirs de la carte.</string>
+
+    <!-- AddAppointment -->
+    <string name="addAppointmentTitle">Ajouter un événement</string>
+    <string name="addAppointmentTitleLabel">Titre</string>
+    <string name="addAppointmentTitlePlaceholder">Saisissez un titre</string>
+    <string name="addAppointmentNoteLabel">Note - Optionnel</string>
+    <string name="addAppointmentNotePlaceholder">Saisissez une note pour vous ou le patient</string>
+    <string name="addAppointmentAddButton">Ajouter l\'événement</string>
+    <string name="addAppointmentErrorTitleEmpty">Le titre ne peut pas être vide</string>
 </resources>

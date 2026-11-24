@@ -1,5 +1,6 @@
 // Written by camomille299, with assistance from Claude (Anthropic) via claude.ai.
 // Modified by Viktor Jurczenko, with assistance from Claude (Anthropic) via Claude Code.
+// Modified by MeiliV, with assistance from OpenAI Codex.
 
 package com.github.se.amber.ui.navigation
 
@@ -37,6 +38,7 @@ class NavigationActionsTest {
           CaregiverScreen.Parameters,
           PatientScreen.Home,
           PatientScreen.SeeMedias,
+          PatientScreen.Map,
       )
 
   @Before
@@ -181,5 +183,54 @@ class NavigationActionsTest {
 
     assertEquals(42, options.popUpToId)
     assertTrue(options.isPopUpToInclusive())
+  }
+
+  // ---- navigateToSeeMediasSpecificPerson ----
+
+  @Test
+  fun navigateToSeeMediasSpecificPerson_navigatesToTheRouteOfThePerson() {
+    actions.navigateToSeeMediasSpecificPerson("person123")
+
+    verify(exactly = 1) { navController.navigate("patient_see_medias_specific_person/person123") }
+  }
+
+  @Test
+  fun navigateToSeeMediasSpecificPerson_isSimplyPushed() {
+    actions.navigateToSeeMediasSpecificPerson("person123")
+
+    // No NavOptions: no launchSingleTop and no popUpTo, so each click stacks a new screen
+    verify(exactly = 0) {
+      navController.navigate(any<String>(), any<NavOptionsBuilder.() -> Unit>())
+    }
+  }
+
+  @Test
+  fun navigateToSeeMediasSpecificPerson_navigatesWhenAnotherPersonIsShown() {
+    actions.navigateToSeeMediasSpecificPerson("p2", shownPersonId = "p1")
+
+    verify(exactly = 1) { navController.navigate("patient_see_medias_specific_person/p2") }
+  }
+
+  @Test
+  fun navigateToSeeMediasSpecificPerson_doesNothingForThePersonAlreadyShown() {
+    actions.navigateToSeeMediasSpecificPerson("p1", shownPersonId = "p1")
+
+    verify(exactly = 0) { navController.navigate(any<String>()) }
+  }
+
+  // ---- SeeMediasSpecificPerson route ----
+
+  @Test
+  fun seeMediasSpecificPerson_routeFor_replacesThePlaceholderWithThePersonId() {
+    val screen = PatientScreen.SeeMediasSpecificPerson
+
+    assertTrue(screen.route.contains("{${NavArgs.PERSON_ID}}"))
+    assertEquals("patient_see_medias_specific_person/abc", screen.routeFor("abc"))
+    assertFalse(screen.routeFor("abc").contains("{"))
+  }
+
+  @Test
+  fun seeMediasSpecificPerson_isNotATopLevelDestination() {
+    assertFalse(PatientScreen.SeeMediasSpecificPerson.isTopLevelDestination)
   }
 }
