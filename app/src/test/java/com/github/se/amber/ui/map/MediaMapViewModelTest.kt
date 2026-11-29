@@ -1,4 +1,5 @@
 // Written by Neha Chakraborty, with assistance from Claude (Anthropic) via Claude Code.
+// Modified by MeiliV, with assistance from OpenAI Codex.
 
 package com.github.se.amber.ui.map
 
@@ -423,6 +424,24 @@ class MediaMapViewModelTest {
   private fun MediaMapViewModel.location() = locationState.value
 
   @Test
+  fun recenterRequestsPermissionOrUsesTheCurrentPosition() {
+    locationUpdates.permission = false
+    val viewModel = createViewModel()
+    viewModel.showMap()
+    assertEquals(MapRecenterAction.RequestPermission, viewModel.recenter())
+
+    locationUpdates.permission = true
+    viewModel.refreshPermission()
+    assertEquals(MapRecenterAction.PositionUnavailable, viewModel.recenter())
+
+    locationUpdates.updates.value = LocationUpdate.Position(atLausannePin)
+    assertEquals(MapRecenterAction.MoveTo(atLausannePin), viewModel.recenter())
+
+    locationUpdates.updates.value = LocationUpdate.LocationOff
+    assertEquals(MapRecenterAction.PositionUnavailable, viewModel.recenter())
+  }
+
+  @Test
   fun withoutThePermissionTheMapWorksWithoutTheGPSUntilTheUserAllowsIt() {
     locationUpdates.permission = false
     val viewModel = createViewModel()
@@ -506,6 +525,27 @@ class MediaMapViewModelTest {
     viewModel.retry()
 
     assertEquals(MediaMapLocationState.Located(atEdge, listOf(twoPins[0])), viewModel.location())
+  }
+
+  @Test
+  fun aPinNearYouIsNoLongerNearOnceTheNextCirclesPinsFail() {
+    mediaLocationRepository.failures["circle2"] = denied
+    val viewModel = createViewModel()
+    viewModel.showMap()
+    locationUpdates.updates.value = LocationUpdate.Position(nearLausanne)
+    assertEquals(
+        MediaMapLocationState.Located(nearLausanne, listOf(twoPins[0])),
+        viewModel.location(),
+    )
+
+    activeCircleRepository.activeId.tryEmit("circle2")
+
+    // the next circle's pins really failed, not just loaded empty
+    assertEquals(
+        MediaMapUIState.BlockingError(R.string.mediaMapErrorLoadMedia),
+        viewModel.uiState.value,
+    )
+    assertEquals(MediaMapLocationState.Located(nearLausanne), viewModel.location())
   }
 
   @Test
