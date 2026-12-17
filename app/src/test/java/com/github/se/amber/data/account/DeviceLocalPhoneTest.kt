@@ -1,9 +1,12 @@
 // Written by Alaabrine, with assistance from Cursor.
+// Modified by Neha Chakraborty, with assistance from Claude (Anthropic) via Claude Code.
 
 package com.github.se.amber.data.account
 
 import coil3.ImageLoader
 import coil3.memory.MemoryCache
+import com.github.se.amber.data.directions.LAST_ROUTE_FILE_NAME
+import com.github.se.amber.data.directions.LAST_ROUTE_TEMPORARY_SUFFIX
 import com.github.se.amber.data.media.image.MediaImageMemory
 import com.github.se.amber.model.media.MediaRepository
 import io.mockk.coEvery
@@ -34,6 +37,8 @@ class DeviceLocalPhoneTest {
   private lateinit var otherFile: File
   private lateinit var recorded: File
   private lateinit var pickedMemo: File
+  private lateinit var lastRoute: File
+  private lateinit var routeLeftover: File
   private lateinit var phone: DeviceLocalPhone
   private val calls = mutableListOf<String>()
 
@@ -57,6 +62,12 @@ class DeviceLocalPhoneTest {
           parentFile!!.mkdirs()
           writeText("memo")
         }
+    lastRoute = File(cacheDir, LAST_ROUTE_FILE_NAME).apply { writeText("{}") }
+    // a temporary copy an app killed mid-save left, named like RouteFile names them
+    routeLeftover =
+        File(cacheDir, "${LAST_ROUTE_FILE_NAME}123$LAST_ROUTE_TEMPORARY_SUFFIX").apply {
+          writeText("{}")
+        }
     phone =
         DeviceLocalPhone(
             mediaRepository,
@@ -71,7 +82,10 @@ class DeviceLocalPhoneTest {
     var filesStillThere = false
     every { memoryCache.clear() } answers
         {
-          filesStillThere = listOf(picked, captured, recorded, pickedMemo).all { it.exists() }
+          filesStillThere =
+              listOf(picked, captured, recorded, pickedMemo, lastRoute, routeLeftover).all {
+                it.exists()
+              }
           calls += "clearMemory"
         }
 
@@ -82,6 +96,8 @@ class DeviceLocalPhoneTest {
     assertFalse(captured.parentFile!!.exists())
     assertFalse(recorded.exists())
     assertFalse(pickedMemo.exists())
+    assertFalse(lastRoute.exists())
+    assertFalse(routeLeftover.exists())
     assertTrue(otherFile.exists())
     assertEquals(listOf("clearMedia", "clearMemory"), calls)
   }
